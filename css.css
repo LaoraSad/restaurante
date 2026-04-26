@@ -1,0 +1,612 @@
+/* ============================================================
+   RESTAURANTE GOURMET — css.css
+   Estructura: Variables → Reset → Header → Hero → Tabla
+               → Restaurante → Multimedia → Footer → Responsive
+   ============================================================ */
+
+/* ---- VARIABLES GLOBALES ---- */
+:root {
+    --color-letra:   white;
+    --fondo:         #000000;
+    --dorado:        #b98e4f;
+    --dorado-oscuro: #a65c3a;
+    --gris-oscuro:   #1c1c1c;
+    --gris-hover:    #2a2a2a;
+}
+
+/* ---- RESET ---- */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--color-letra);
+    font-family: 'Cormorant Garamond', serif;
+}
+h1, h2, h3, .catas, button, .footer__titulo {
+    font-family: 'Playfair Display', serif;
+}
+
+/* ============================================================
+   HEADER / NAVEGACIÓN
+   ============================================================ */
+.header-conteiner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    border-bottom: 1px solid var(--dorado);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--fondo);
+}
+
+.header-conteiner img {
+    width: 5%;
+    height: auto;
+    min-width: 50px;
+}
+
+/* Botón hamburguesa — oculto en escritorio */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
+    font-size: 1.3rem;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.nav {
+    display: flex;
+}
+
+.nav ul {
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+    gap: 10px;
+    color: var(--dorado);
+}
+
+.nav ul li a {
+    text-decoration: none;
+    color: var(--color-letra);
+    transition: color 0.3s ease;
+}
+
+.nav ul li a:hover {
+    color: var(--dorado);
+}
+
+nav ul li {
+    transition: transform 0.3s ease;
+}
+
+.nav ul li:hover {
+    transform: translateY(-5px);
+}
+
+.nav ul li:last-child {
+    margin-right: 100px;
+}
+
+/* ============================================================
+   HERO / IMAGEN PRINCIPAL
+   ============================================================ */
+.imagen-principal {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid var(--dorado);
+}
+
+.imagen-principal img {
+    width: 100%;
+    display: block;
+    filter: brightness(0.5);
+}
+
+.titulo-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+}
+
+.titulo-img h1 {
+    font-size: clamp(1rem, 3vw, 2.5rem); /*sirve para que un valor sea flexible pero con límites. 1rem → tamaño mínimo, 3vw(viewport width) → tamaño que se adapta a la pantalla, 2.5rem → tamaño máximo*/
+    line-height: 1.3; /*Controla el espacio entre líneas de texto*/
+}
+
+.titulo-img button {
+    background-color: var(--dorado);
+    width: 30%;
+    min-width: 160px;
+    height: 50px;
+    border-radius: 10px;
+    border: 1px solid white;
+    color: white;
+    margin-top: 5%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.titulo-img button:hover {
+    transform: translateY(-5px);
+    background-color: white;
+    color: var(--dorado);
+}
+
+/* ============================================================
+   TABLA DE CATAS
+   ============================================================ */
+.tabla {
+    display: flex;
+    justify-content: center;
+    margin: 50px 1rem; /*margin: vertical horizontal;*/
+    font-size: 1.2rem;
+    font-style: italic;
+    overflow-x: auto;          /* scroll horizontal en móvil */
+}
+
+.tabla0 {
+    width: 70%;
+    min-width: 300px;
+    border-collapse: collapse; /*hace que los bordes se unan en uno solo*/
+    background-color: var(--gris-oscuro);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.catas {
+    caption-side: top;
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: bold;
+    padding: 15px;
+    margin-bottom: 30px;
+}
+
+.tabla0 thead {
+    background-color: var(--dorado-oscuro);
+}
+
+.tabla0 th {
+    padding: 12px;
+    text-align: left;
+}
+
+.tabla0 td {
+    padding: 12px;
+    border-top: 1px solid #333;
+}
+
+.tabla0 tbody tr:hover {
+    background-color: var(--gris-hover);
+}
+
+.tabla button {
+    background-color: var(--dorado-oscuro);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.tabla button:hover {
+    background-color: #ffffff;
+    color: var(--dorado-oscuro);
+    transform: scale(1.05);
+}
+
+/* ============================================================
+   SOBRE EL RESTAURANTE
+   ============================================================ */
+.restaurante {
+    display: flex;
+    gap: 5%;
+    padding: 3rem 2rem; /*padding: vertical horizontal*/
+    align-items: flex-start; /*Los elementos se alinean arriba*/
+}
+
+.restaurante img {
+    width: 25%;
+    height: auto;
+    margin-left: 5%;
+    border: 1px solid wheat;
+    object-fit: cover; /*llene completamente el espacio, mantenga su proporción, recorte lo que sobra si es necesario*/
+    border-radius: 4px;
+}
+
+.sobre-rest h3 {
+    color: var(--dorado);
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    margin-bottom: 1rem;
+}
+
+.p {
+    font-size: 1.5rem;
+    font-style: italic;
+    margin: 10px;
+}
+
+.sobre-rest ol {
+    font-size: 1.2rem;
+    margin: 15px;
+    line-height: 1.8;
+}
+
+.sobre-rest h2 {
+    font-style: italic;
+    font-size: 1.8rem;
+    margin: 30px 0 10px;
+}
+
+.sobre-rest p {
+    line-height: 1.7;
+    color: #ddd;
+}
+
+/* ============================================================
+   GALERÍA / MULTIMEDIA
+   ============================================================ */
+.multimedia {
+    padding: 60px 20px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 30px;
+    align-items: start; /*Sirve para alinear los elementos hijos al inicio del eje cruzado dentro de un contenedor*/
+}
+
+.multimedia h2 {
+    grid-column: 1 / span 2; /*Empieza en la columna 1 y ocupa 2 columnas*/
+    margin-bottom: 20px;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--dorado);
+}
+
+.multimedia ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    list-style: none;
+}
+
+.multimedia li {
+    transition: transform 0.3s ease;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.multimedia li:hover {
+    transform: translateY(-5px);
+}
+
+.multimedia ul img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block; /*Hace que un elemento se comporte como bloque*/
+}
+
+.multimedia iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+    border-radius: 8px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto; /*Esto define las filas de un grid*/
+    gap: 2rem;
+    padding: 3rem 2rem 0;
+    background-color: #0a0a0a;
+    border-top: 2px solid var(--dorado);
+    margin-top: 4rem;
+}
+
+/* Título de cada columna del footer */
+.footer__titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(185, 142, 79, 0.3);
+}
+
+/* Columna contacto */
+.footer__contacto p {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 0.55rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer__contacto a {
+    color: var(--dorado);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer__contacto a:hover {
+    color: white;
+}
+
+.footer__contacto i {
+    color: var(--dorado);
+    width: 16px;
+}
+
+/* Columna redes sociales */
+.footer__social {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.footer__social a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.footer__social a:hover {
+    color: var(--dorado);
+    transform: translateX(4px);
+}
+
+.footer__social i {
+    font-size: 1.2rem;
+    width: 22px;
+    text-align: center;
+    color: var(--dorado);
+}
+
+/* Columnas (legal + navegación) */
+.footer__lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.footer__lista a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s, padding-left 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer__lista a:hover {
+    color: var(--dorado);
+    padding-left: 6px;
+}
+
+.footer__lista i {
+    color: var(--dorado);
+    width: 16px;
+    font-size: 0.85rem;
+}
+
+/* Barra inferior de copyright — ocupa las 4 columnas */
+.footer__bottom {
+    grid-column: 1 / -1; /*empieza en la primera columna y termina en la última*/
+    border-top: 1px solid rgba(185, 142, 79, 0.25);
+    padding: 1.25rem 0; /*Tiene espacio arriba/abajo, pero pegado a los lados*/
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: #666;
+    flex-wrap: wrap; /*permite que los elementos bajen a la siguiente línea cuando no caben en una sola fila.*/
+    gap: 0.5rem;
+}
+
+/* ============================================================
+   DISEÑO RESPONSIVO — MEDIA QUERIES
+   ============================================================ */
+
+/* ── Tablet: entre 601px y 1024px ── */
+@media (max-width: 1024px) {
+
+    /* Header */
+    .nav ul li:last-child {
+        margin-right: 20px;
+    }
+
+    .header-conteiner img {
+        width: 8%;
+    }
+
+    /* Tabla */
+    .tabla0 {
+        width: 90%;
+    }
+
+    /* Restaurante */
+    .restaurante {
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+    }
+
+    .restaurante img {
+        width: 70%;
+        margin-left: 0;
+    }
+
+    /* Multimedia */
+    .multimedia {
+        grid-template-columns: 1fr;
+    }
+
+    .multimedia h2 {
+        grid-column: 1;
+    }
+
+    .multimedia iframe {
+        height: 300px;
+    }
+
+    /* Footer: 2 columnas en tablet */
+    .footer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ── Móvil: hasta 600px ── */
+@media (max-width: 600px) {
+
+    /* Header: menú*/
+    .header-conteiner {
+        flex-wrap: wrap;
+        padding: 0.75rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .header-conteiner img {
+        width: 14%;
+    }
+
+    /* Mostrar botón hamburguesa */
+    .menu-toggle {
+        display: block; 
+    }
+
+    /* Ocultar nav por defecto en móvil */
+    .nav {
+        display: none; /*Hace que un elemento desaparezca completamente del layout.*/
+        width: 100%;
+        border-top: 1px solid rgba(185, 142, 79, 0.3);
+        margin-top: 0.5rem;
+        
+    }
+
+    /* Mostrar nav cuando está abierto (toggle con JS) */
+    .nav--abierto {
+        display: flex;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        width: 100%;
+        padding: 0.75rem 0;
+        gap: 0;
+    }
+
+    .nav ul li {
+        padding: 0.65rem 1rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav ul li:last-child {
+        margin-right: 0;
+        border-bottom: none;
+    }
+
+    .nav ul li:hover {
+        transform: none;
+        background-color: rgba(185, 142, 79, 0.1);
+    }
+
+    /* Hero */
+    .titulo-img h1 {
+        font-size: 0.95rem;
+    }
+
+    .titulo-img button {
+        font-size: 0.85rem;
+        height: 40px;
+        min-width: 130px;
+    }
+
+    /* Tabla: scroll horizontal */
+    .tabla {
+        margin: 30px 0;
+        font-size: 0.9rem;
+    }
+
+    .tabla0 {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .catas {
+        font-size: 1.8rem;
+    }
+
+    /* Restaurante */
+    .restaurante img {
+        width: 90%;
+    }
+
+    .sobre-rest h3 {
+        font-size: 1.2rem;
+    }
+
+    .sobre-rest h2,
+    .p {
+        font-size: 1.1rem;
+    }
+
+    .sobre-rest ol {
+        font-size: 1rem;
+    }
+
+    /* Galería: 2 columnas en móvil */
+    .multimedia {
+        padding: 30px 10px;
+    }
+
+    .multimedia ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .multimedia iframe {
+        height: 220px;
+    }
+
+    /* Footer: 1 columna en móvil */
+    .footer {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem 1.25rem 0;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.4rem;
+    }
+}

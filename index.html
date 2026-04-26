@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Gourmet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ========== HEADER / NAVEGACIÓN ========== -->
+    <header class="header-conteiner">
+        <img src="imagenes/logotipo-antiguo-occidental-lujo-estilo-vintage-restaurante-cafeteria-hotel_117739-1128.png" alt="LOGO">
+
+        <!-- Botón menú — visible solo en móvil -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><i class="fa-solid fa-bars-staggered"></i><a href="#catas"> CATAS</a></li>
+                <li><i class="fa-solid fa-user"></i><a href="#chefs"> CHEFS</a></li>
+                <li><i class="fa-solid fa-images"></i><a href="#galeria"> GALERÍA</a></li>
+                <li><i class="fa-solid fa-at"></i><a href="#contacto"> CONTACTO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main class="contenedor_principal">
+
+        <!-- Imagen principal -->
+        <section class="imagen-principal">
+            <img src="imagenes/imagen-principal.jpg" alt="fondo restaurante">
+            <div class="titulo-img">
+                <h1>SABORES QUE MUEVEN MONTAÑAS - UN ENCUENTRO CELESTIAL</h1>
+                <button>reserva ahora</button>
+            </div>
+        </section>
+
+        <!-- Tabla de catas -->
+        <section class="tabla">
+            <table class="tabla0">
+                <caption id="catas" class="catas">Horario de catas</caption>
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Chef</th>
+                        <th>Tema</th>
+                        <th>Tickets</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>15:00</td>
+                        <td>Pamela Pérez</td>
+                        <td>Flambeado</td>
+                        <td><button>COMPRAR</button></td>
+                    </tr>
+                    <tr>
+                        <td>16:30</td>
+                        <td>Carlos Ruiz</td>
+                        <td>Repostería francesa</td>
+                        <td><button>COMPRAR</button></td>
+                    </tr>
+                    <tr>
+                        <td>18:00</td>
+                        <td>Ana Gómez</td>
+                        <td>Maridaje de vinos</td>
+                        <td><button>COMPRAR</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Sobre el restaurante -->
+        <section id="chefs" class="restaurante">
+            <img src="imagenes/restaurante.avif" alt="Interior del restaurante">
+            <article class="sobre-rest">
+                <h3>SOBRE EL RESTAURANTE</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates aspernatur dolore facere,
+                    consequuntur eos maiores deleniti voluptas dolorem omnis non distinctio, illo ducimus, dicta ea!
+                    Nesciunt facilis aperiam error ratione?</p>
+                <h2 class="p">Nuestra filosofía</h2>
+                <ol type="1">
+                    <li>Ingredientes frescos</li>
+                    <li>Estándares de calidad</li>
+                    <li>Manejo óptimo de alimentos</li>
+                    <li>Servicio al cliente</li>
+                </ol>
+            </article>
+        </section>
+
+        <!-- Galería multimedia -->
+        <section id="galeria" class="multimedia">
+            <h2>Multimedia</h2>
+            <ul>
+                <li><img src="imagenes/estilo-vida-comida-pasta-yummy-gourmet_807701-2080.avif" alt="Pasta gourmet"></li>
+                <li><img src="imagenes/estilo-vida-comida-pasta-yummy-gourmet_807701-2080.avif" alt="Pasta gourmet"></li>
+                <li><img src="imagenes/estilo-vida-comida-pasta-yummy-gourmet_807701-2080.avif" alt="Pasta gourmet"></li>
+                <li><img src="imagenes/estilo-vida-comida-pasta-yummy-gourmet_807701-2080.avif" alt="Pasta gourmet"></li>
+                <li><img src="imagenes/estilo-vida-comida-pasta-yummy-gourmet_807701-2080.avif" alt="Pasta gourmet"></li>
+                <li><img src="imagenes/estilo-vida-comida-pasta-yummy-gourmet_807701-2080.avif" alt="Pasta gourmet"></li>
+                <li><img src="imagenes/estilo-vida-comida-pasta-yummy-gourmet_807701-2080.avif" alt="Pasta gourmet"></li>
+                <li><img src="imagenes/estilo-vida-comida-pasta-yummy-gourmet_807701-2080.avif" alt="Pasta gourmet"></li>
+            </ul>
+            <iframe
+                src="https://www.youtube.com/embed/4CtDPNsQuQ4"
+                title="Video del restaurante"
+                allowfullscreen>
+            </iframe>
+        </section>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer" id="contacto">
+
+        <!-- Columna 1: Contacto -->
+        <section class="footer__columna footer__contacto">
+            <h4 class="footer__titulo">
+                <i class="fa-solid fa-envelope"></i> Contacto
+            </h4>
+            <p><a href="mailto:italianfood@ejemplo.com">italianfood@ejemplo.com</a></p>
+            <p><i class="fa-solid fa-phone"></i> +57 306 456 3516</p>
+            <p><i class="fa-solid fa-location-dot"></i> Calle Gourmet #42, Barranquilla</p>
+            <p><i class="fa-regular fa-clock"></i> Lun – Dom: 12:00 – 23:00</p>
+        </section>
+
+        <!-- Columna 2: Redes sociales -->
+        <section class="footer__columna footer__redes">
+            <h4 class="footer__titulo">
+                <i class="fa-solid fa-share-nodes"></i> Síguenos
+            </h4>
+            <ul class="footer__social">
+                <li><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i><span>Facebook</span></a></li>
+                <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i><span>Instagram</span></a></li>
+                <li><a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a></li>
+                <li><a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></a></li>
+            </ul>
+        </section>
+
+        <!-- Columna 3: Legal -->
+        <section class="footer__columna footer__legal">
+            <h4 class="footer__titulo">
+                <i class="fa-solid fa-scale-balanced"></i> Legal
+            </h4>
+            <ul class="footer__lista">
+                <li><a href="#">Términos y condiciones</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Política de reembolso</a></li>
+                <li><a href="#">Aviso de cookies</a></li>
+            </ul>
+        </section>
+
+        <!-- Columna 4: Navegación rápida -->
+        <section class="footer__columna footer__nav-links">
+            <h4 class="footer__titulo">
+                <i class="fa-solid fa-map"></i> Navegación
+            </h4>
+            <ul class="footer__lista">
+                <li><a href="#catas"><i class="fa-solid fa-bars-staggered"></i> Catas</a></li>
+                <li><a href="#chefs"><i class="fa-solid fa-user"></i> Chefs</a></li>
+                <li><a href="#galeria"><i class="fa-solid fa-images"></i> Galería</a></li>
+                <li><a href="#contacto"><i class="fa-solid fa-at"></i> Contacto</a></li>
+            </ul>
+        </section>
+
+        <!-- Barra de copyright -->
+        <div class="footer__bottom">
+            <p>© 2026 Restaurante Gourmet — Todos los derechos reservados</p>
+            <p>Hecho con <i class="fa-solid fa-heart" style="color:#b98e4f"></i> en mi cuarto</p>
+        </div>
+
+    </footer>
+
+    <!-- Script menú para móvil -->
+    <script>
+        const menuBtn = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav'); //Selecciona elementos del HTML
+        menuBtn.addEventListener('click', () => { //Cuando haces click en el botón, Ejecuta una función
+            mainNav.classList.toggle('nav--abierto'); //agrega la clase si no está, la quita si ya está
+        });
+    </script>
+
+</body>
+</html>
